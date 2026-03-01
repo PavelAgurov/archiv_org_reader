@@ -36,6 +36,7 @@ Create `config.yaml`:
 data_dir: data                # output directory
 translate: true               # enable translation
 translate_language: Russian   # target language (Russian, German, Chinese, etc.)
+simplify: true                # simplify text for non-experts
 openai_model: "gpt-4.1-mini"  # OpenAI model for translation
 max_days: 5                   # fetch articles from last N days
 max_count: 100                # max articles to fetch (0 = unlimited)
@@ -52,6 +53,7 @@ search_terms:                 # search terms (title OR abstract)
 | `data_dir` | Output directory for saved articles | `data` |
 | `translate` | Enable/disable translation | `false` |
 | `translate_language` | Target language for translation | `Russian` |
+| `simplify` | Simplify text for non-expert readers | `false` |
 | `openai_model` | OpenAI model to use | `gpt-4.1-mini` |
 | `max_days` | Fetch articles from last N days | `5` |
 | `max_count` | Maximum articles to fetch (0 = no limit) | `0` |

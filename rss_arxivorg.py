@@ -43,6 +43,7 @@ class Settings:
     data_dir: Path
     translate: bool
     translate_language: str
+    simplify: bool
     openai_model: str
     max_days: int
     max_count: int  # 0 = unlimited
@@ -70,6 +71,10 @@ def _settings_from_sources(config_path: Path) -> Settings:
     if not translate_language or not isinstance(translate_language, str):
         translate_language = "Russian"
 
+    simplify = cfg.get("simplify", False)
+    if not isinstance(simplify, bool):
+        simplify = False
+
     openai_model = cfg.get("openai_model", "gpt-4.1-mini")
     if not openai_model or not isinstance(openai_model, str):
         openai_model = "gpt-4.1-mini"
@@ -92,6 +97,7 @@ def _settings_from_sources(config_path: Path) -> Settings:
         data_dir=data_dir,
         translate=translate,
         translate_language=translate_language,
+        simplify=simplify,
         openai_model=openai_model,
         max_days=max_days,
         max_count=max_count,
@@ -158,6 +164,7 @@ def _translate_with_topic(
     *,
     model: str,
     language: str = "Russian",
+    simplify: bool = False,
     timeout_s: float = 60.0,
 ) -> TranslationResponse:
     """
@@ -172,6 +179,13 @@ def _translate_with_topic(
 
     user_content = f"Title:\n{title}\n\nBody:\n{body}"
 
+    simplify_instruction = ""
+    if simplify:
+        simplify_instruction = (
+            "- Simplify the body text to make it understandable for a non-expert reader. "
+            "Avoid jargon and explain complex concepts in plain language.\n"
+        )
+
     completion = client.beta.chat.completions.parse(
         model=model,
         temperature=0.2,
@@ -185,7 +199,8 @@ def _translate_with_topic(
                     "Translation requirements:\n"
                     "- Output plain text only (no markdown).\n"
                     "- Preserve line breaks.\n"
-                    "- Keep URLs, arXiv identifiers, code fragments, and formulas unchanged.\n\n"
+                    "- Keep URLs, arXiv identifiers, code fragments, and formulas unchanged.\n"
+                    f"{simplify_instruction}\n"
                     "Topic should be a single word as business domain like: physics, chemistry, biology, "
                     "math, economics, medicine, astronomy, linguistics, psychology, etc.\n"
                     "Use lowercase for topic."
@@ -329,6 +344,7 @@ def _save_entry_content(
     *,
     translate: bool,
     translate_language: str,
+    simplify: bool,
     openai_model: str,
 ) -> bool:
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -358,6 +374,7 @@ def _save_entry_content(
             body=body_to_translate,
             model=openai_model,
             language=translate_language,
+            simplify=simplify,
         )
 
         # Determine output directory based on topic
@@ -413,6 +430,7 @@ def main(argv: list[str] | None = None) -> int:
             i,
             translate=settings.translate,
             translate_language=settings.translate_language,
+            simplify=settings.simplify,
             openai_model=settings.openai_model,
         ):
             saved_new += 1

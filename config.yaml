@@ -1,6 +1,7 @@
 data_dir: data
 translate: true
 translate_language: Russian
+simplify: true
 openai_model: "gpt-4.1-mini"
 max_days: 5
 max_count: 100
