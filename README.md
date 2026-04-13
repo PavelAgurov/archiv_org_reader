@@ -134,6 +134,9 @@ Published: 2026-02-26T18:40:28+00:00
 
 `review.py` is an interactive terminal tool for going through downloaded articles and sorting them into "selected" or "trash".
 
+<img width="1114" height="557" alt="image" src="https://github.com/user-attachments/assets/56c6cb47-e34f-4184-af86-830de2bc1a4f" />
+
+
 ## Usage
 
 ```bash
