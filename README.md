@@ -127,3 +127,55 @@ Published: 2026-02-26T18:40:28+00:00
 
 - `OPENAI_API_KEY` - OpenAI API key (required for translation)
 - `OPENAI_KEY` - alternative name for API key
+
+---
+
+# Article Reviewer
+
+`review.py` is an interactive terminal tool for going through downloaded articles and sorting them into "selected" or "trash".
+
+## Usage
+
+```bash
+python review.py
+```
+
+Or with a custom config:
+
+```bash
+python review.py myconfig.yaml
+```
+
+## How it works
+
+1. Reads `data_dir` from the config file
+2. Collects all `.txt` files, skipping `~trash` and `~selected` folders
+3. Displays each article one by one in the terminal
+4. Waits for a keypress to decide what to do with it
+
+## Controls
+
+| Key | Action |
+|-----|--------|
+| `Enter` | Move to `~selected` |
+| `Del` | Move to `~trash` |
+| `Esc` | Quit |
+| Any other key | Skip (go to next article) |
+
+## Output structure
+
+Sorted articles are placed into subfolders inside `data_dir`:
+
+```
+data/
+├── ~selected/
+│   └── ml/
+│       └── 2602.12345v1.txt
+├── ~trash/
+│   └── physics/
+│       └── 2602.12347v1.txt
+└── ml/
+    └── 2602.12346v1.txt   ← not yet reviewed
+```
+
+> **Note:** Windows only — uses `msvcrt` for raw keypress detection.
